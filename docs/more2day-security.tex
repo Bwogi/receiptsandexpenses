@@ -1,0 +1,369 @@
+\documentclass[10pt,landscape]{article}
+
+\usepackage[letterpaper,landscape,top=0.42in,left=0.45in,right=0.45in,bottom=0.58in,footskip=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  fit,
+  backgrounds,
+  calc,
+  shadows.blur
+}
+
+% --- more2day Brand Palette ---
+\definecolor{m2dNavy}{HTML}{1E2438}
+\definecolor{m2dNavySoft}{HTML}{2B334E}
+\definecolor{m2dBg}{HTML}{F3F5F8}
+\definecolor{m2dMint}{HTML}{8CE3CB}
+\definecolor{m2dTeal}{HTML}{155E63}
+\definecolor{m2dAqua}{HTML}{CCEFEF}
+\definecolor{m2dAquaBg}{HTML}{E9F8F8}
+\definecolor{m2dBlue}{HTML}{3156A8}
+\definecolor{m2dLavender}{HTML}{D7E3FA}
+\definecolor{m2dLavenderBg}{HTML}{EEF3FD}
+\definecolor{m2dAmber}{HTML}{8A5300}
+\definecolor{m2dSand}{HTML}{F9E6BE}
+\definecolor{m2dSandBg}{HTML}{FDF5E2}
+\definecolor{m2dGreen}{HTML}{11684E}
+\definecolor{m2dSage}{HTML}{DFEEC7}
+\definecolor{m2dSageBg}{HTML}{F1F8E6}
+\definecolor{m2dRose}{HTML}{B91C1C}
+\definecolor{m2dRoseBg}{HTML}{FEE2E2}
+\definecolor{m2dSlate}{HTML}{54607A}
+\definecolor{m2dBorder}{HTML}{CBD5E1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{m2dBorder}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\scriptsize\textcolor{m2dSlate}{\href{https://more2day.com/}{https://more2day.com/}}}
+\fancyfoot[C]{\scriptsize\textcolor{m2dSlate}{more2day $\cdot$ Property of Odelabs LLC}}
+\fancyfoot[R]{\scriptsize\textcolor{m2dSlate}{Page \thepage\ of 2}}
+\setlength{\parindent}{0pt}
+
+% --- Reusable Header ---
+\newcommand{\moreTwoDaySecHeader}[2]{%
+  \noindent\begin{tikzpicture}
+    \node[
+      fill=m2dNavy,
+      text=white,
+      rounded corners=10pt,
+      minimum width=\textwidth,
+      inner xsep=14pt,
+      inner ysep=8pt,
+      anchor=north west
+    ] (hdr) {
+      \begin{minipage}{\dimexpr\textwidth-28pt\relax}
+        \begin{minipage}[c]{0.68\linewidth}
+          {\Large\bfseries \textcolor{m2dMint}{+} more2day}\quad
+          {\large\bfseries #1}\\[2pt]
+          {\footnotesize\textcolor{m2dLavender}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.30\linewidth}
+          \raggedleft
+          {\small\bfseries\textcolor{m2dMint}{Built for you $\cdot$ Win every day}}
+        \end{minipage}
+      \end{minipage}
+    };
+  \end{tikzpicture}
+  \vspace{8pt}
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: 5-LAYER DEFENSE-IN-DEPTH SECURITY ARCHITECTURE
+% ============================================================================
+\moreTwoDaySecHeader{Defense-in-Depth Security Architecture}{Edge Headers, CSRF \& Rate Limiting, Constant-Time Scrypt Auth, Token Revocation \& Postgres Isolation}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  layer/.style={
+    rectangle,
+    rounded corners=9pt,
+    line width=1pt,
+    align=left,
+    inner sep=8pt,
+    text width=4.05cm,
+    minimum height=5.85cm,
+    blur shadow={shadow blur steps=4, shadow xshift=0.6pt, shadow yshift=-1pt, shadow opacity=12}
+  },
+  threat/.style={
+    rectangle,
+    rounded corners=6pt,
+    fill=m2dRoseBg,
+    draw=m2dRose,
+    line width=0.8pt,
+    text=m2dRose,
+    font=\scriptsize\bfseries,
+    align=center,
+    inner xsep=6pt,
+    inner ysep=4pt,
+    text width=3.7cm
+  },
+  pipe/.style={->, line width=1.25pt, draw=m2dNavy},
+  block/.style={->, line width=0.95pt, draw=m2dRose, dashed}
+]
+
+% --- 5 DEFENSE LAYERS ---
+\node[layer, fill=m2dAquaBg, draw=m2dTeal] (L1) at (0,0) {\raggedright
+  {\small\bfseries\textcolor{m2dTeal}{Layer 1: Edge \& Browser}}\\[3pt]
+  \scriptsize
+  \textbf{HTTP Security Headers}\\
+  $\bullet$ \texttt{Strict-Transport-Security}\\
+  \quad (2 yr, subdomains, preload)\\
+  $\bullet$ \textbf{Strict CSP:}\\
+  \quad \texttt{script-src 'self'}\\
+  \quad (zero \texttt{'unsafe-inline'} scripts)\\
+  $\bullet$ \texttt{X-Frame-Options: DENY}\\
+  $\bullet$ \texttt{X-Content-Type-Options:}\\
+  \quad \texttt{nosniff}\\
+  $\bullet$ \texttt{Permissions-Policy:}\\
+  \quad no cam/mic/geo\\[3pt]
+  \textbf{Cache \& PWA Isolation}\\
+  $\bullet$ SW \texttt{more2day-v5} skips \texttt{/api/*}\\
+  $\bullet$ \texttt{Cache-Control: no-store}
+};
+
+\node[layer, fill=m2dSandBg, draw=m2dAmber] (L2) at (5.1,0) {\raggedright
+  {\small\bfseries\textcolor{m2dAmber}{Layer 2: CSRF \& Rate Limit}}\\[3pt]
+  \scriptsize
+  \textbf{Origin / Host Verification}\\
+  $\bullet$ Enforced on every \texttt{POST},\\
+  \quad \texttt{PUT}, \& \texttt{DELETE} API route\\
+  $\bullet$ Cross-origin requests rejected\\
+  \quad immediately with \texttt{403}\\[3pt]
+  \textbf{Postgres Sliding-Window}\\
+  \textbf{Rate Limiting}\\
+  $\bullet$ Table \texttt{auth\_rate\_limits}\\
+  $\bullet$ Login: 10/15m per email,\\
+  \quad 20/15m per hashed IP\\
+  $\bullet$ Signup / Pw / Del: 5/15m\\
+  $\bullet$ Returns \texttt{429} + \texttt{Retry-After}\\
+  $\bullet$ Raw IPs never stored (SHA-256)\\[3pt]
+  \textbf{Input Caps}\\
+  $\bullet$ JSON body capped at 512 KB
+};
+
+\node[layer, fill=m2dLavenderBg, draw=m2dBlue] (L3) at (10.2,0) {\raggedright
+  {\small\bfseries\textcolor{m2dBlue}{Layer 3: Crypto \& Cookies}}\\[3pt]
+  \scriptsize
+  \textbf{Password Hashing}\\
+  $\bullet$ Node \texttt{scryptSync}\\
+  \quad ($N{=}16384,\ r{=}8,\ p{=}1,\ 64\text{B}$)\\
+  $\bullet$ Unique 16-byte CSPRNG salt\\
+  \quad per user (\texttt{randomBytes})\\
+  $\bullet$ \texttt{crypto.timingSafeEqual}\\[3pt]
+  \textbf{Constant-Time Login}\\
+  $\bullet$ Missing emails execute dummy\\
+  \quad \texttt{scrypt} check to prevent\\
+  \quad timing enumeration\\[3pt]
+  \textbf{Signed Session Cookie}\\
+  $\bullet$ HMAC-SHA256 (\texttt{AUTH\_SECRET})\\
+  $\bullet$ \texttt{HttpOnly; SameSite=Lax;}\\
+  \quad \texttt{Secure; Path=/} (30d TTL)
+};
+
+\node[layer, fill=m2dSageBg, draw=m2dGreen] (L4) at (15.3,0) {\raggedright
+  {\small\bfseries\textcolor{m2dGreen}{Layer 4: Session Lifecycle}}\\[3pt]
+  \scriptsize
+  \textbf{Server-Side Revocation}\\
+  $\bullet$ Cookie embeds \texttt{ver} claim\\
+  $\bullet$ Every protected API checks\\
+  \quad \texttt{cookie.ver == token\_version}\\
+  $\bullet$ Mismatch clears cookie (\texttt{401})\\[3pt]
+  \textbf{Account Controls (Settings)}\\
+  $\bullet$ \texttt{POST /api/auth/password}\\
+  \quad rotates hash + bumps \texttt{ver}\\
+  \quad (revokes all other devices)\\
+  $\bullet$ \texttt{POST /api/auth/revoke-all}\\
+  \quad signs out all devices globally\\
+  $\bullet$ \texttt{DELETE /api/auth/account}\\
+  \quad password-gated deletion\\[3pt]
+  \textbf{Shared-Device Privacy}\\
+  $\bullet$ Sign Out wipes \texttt{localStorage}
+};
+
+\node[layer, fill=m2dNavy, draw=m2dNavy, text=white] (L5) at (20.4,0) {\raggedright
+  {\small\bfseries\textcolor{m2dMint}{Layer 5: Data \& Transport}}\\[3pt]
+  \scriptsize
+  \textbf{Zero-IDOR Query Scoping}\\
+  $\bullet$ \texttt{user\_id} comes exclusively\\
+  \quad from verified signed cookie\\
+  $\bullet$ Never trusts client-supplied IDs\\[3pt]
+  \textbf{SQL Injection Immunity}\\
+  $\bullet$ 100\% parameterized \texttt{pg}\\
+  \quad placeholders (\texttt{\$1, \$2, \$3})\\
+  $\bullet$ \texttt{ON DELETE CASCADE} integrity\\[3pt]
+  \textbf{Encrypted Infrastructure}\\
+  $\bullet$ TLS TCP proxy to Railway\\
+  \quad PostgreSQL 18.7 (\texttt{us-west2})\\
+  $\bullet$ Secrets isolated in Vercel\\
+  \quad encrypted env vars\\
+  \quad (\texttt{.env.local} gitignored)
+};
+
+% --- PIPELINE ARROWS BETWEEN LAYERS ---
+\draw[pipe] (L1.east) -- (L2.west);
+\draw[pipe] (L2.east) -- (L3.west);
+\draw[pipe] (L3.east) -- (L4.west);
+\draw[pipe] (L4.east) -- (L5.west);
+
+% --- TOP REQUEST BANNER ---
+\begin{scope}[on background layer]
+  \node[
+    fit=(L1)(L2)(L3)(L4)(L5),
+    fill=m2dBg,
+    draw=m2dBorder,
+    dashed,
+    rounded corners=13pt,
+    inner sep=11pt,
+    label={[font=\scriptsize\bfseries, text=m2dSlate]above:INCOMING REQUEST SECURITY PIPELINE (CLIENT PWA $\longrightarrow$ VERCEL EDGE $\longrightarrow$ SERVERLESS API $\longrightarrow$ RAILWAY POSTGRES 18.7)}
+  ] {};
+\end{scope}
+
+% --- BOTTOM ROW: BLOCKED ATTACK VECTORS ---
+\node[threat] (T1) at (0, -4.35) {Blocked: XSS Script Injection,\\Clickjacking \& API Caching};
+\node[threat] (T2) at (5.1, -4.35) {Blocked: Cross-Site CSRF,\\Brute-Force \& Signup Spam};
+\node[threat] (T3) at (10.2, -4.35) {Blocked: Rainbow Tables,\\Cookie Theft \& Timing Probes};
+\node[threat] (T4) at (15.3, -4.35) {Blocked: Stolen Session Reuse\\\& Shared-Browser Data Leaks};
+\node[threat] (T5) at (20.4, -4.35) {Blocked: SQL Injection,\\Cross-User IDOR \& Plaintext Sniff};
+
+\draw[block] (T1.north) -- (L1.south);
+\draw[block] (T2.north) -- (L2.south);
+\draw[block] (T3.north) -- (L3.south);
+\draw[block] (T4.north) -- (L4.south);
+\draw[block] (T5.north) -- (L5.south);
+
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+
+% ============================================================================
+% PAGE 2: TOKEN REVOCATION SEQUENCE DIAGRAM & THREAT MODEL MATRIX
+% ============================================================================
+\moreTwoDaySecHeader{Session Lifecycle Sequence \& Threat Model Matrix}{Cryptographic Session Verification, Instant Global Revocation \& Hardened Controls Scorecard}
+
+\vspace{2pt}
+
+% --- TOP HALF: SECURITY SEQUENCE DIAGRAM ---
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  >=Stealth,
+  actor/.style={
+    rectangle,
+    rounded corners=6pt,
+    line width=0.9pt,
+    font=\footnotesize\bfseries,
+    minimum width=3.5cm,
+    minimum height=0.72cm,
+    align=center
+  },
+  msg/.style={->, line width=1pt, draw=m2dNavy},
+  ret/.style={->, line width=0.95pt, draw=m2dTeal, dashed},
+  rej/.style={->, line width=1pt, draw=m2dRose, dashed},
+  stepLbl/.style={font=\scriptsize, fill=white, inner sep=2pt, text=m2dNavy}
+]
+
+% Actors
+\node[actor, fill=m2dAquaBg, draw=m2dTeal, text=m2dTeal] (devA) at (0,0) {Device A (iPhone)};
+\node[actor, fill=m2dSandBg, draw=m2dAmber, text=m2dAmber] (devB) at (5.4,0) {Device B (Old / Lost)};
+\node[actor, fill=m2dLavenderBg, draw=m2dBlue, text=m2dBlue] (api) at (12.2,0) {Vercel Serverless API};
+\node[actor, fill=m2dNavy, draw=m2dNavy, text=m2dMint] (db) at (19.0,0) {Railway Postgres 18.7};
+
+% Lifelines
+\draw[line width=0.7pt, draw=m2dBorder, dashed] (devA.south) -- (0,-5.3);
+\draw[line width=0.7pt, draw=m2dBorder, dashed] (devB.south) -- (5.4,-5.3);
+\draw[line width=0.7pt, draw=m2dBorder, dashed] (api.south) -- (12.2,-5.3);
+\draw[line width=0.7pt, draw=m2dBorder, dashed] (db.south) -- (19.0,-5.3);
+
+% Phase 1: Login
+\draw[msg] (0,-0.95) -- node[stepLbl, above=1pt] {1. \texttt{POST /api/auth/login} (Origin check + credentials)} (12.2,-0.95);
+\draw[msg, draw=m2dBlue] (12.2,-1.35) -- node[stepLbl, above=1pt] {2. Check \texttt{auth\_rate\_limits} + fetch \texttt{users} (\texttt{token\_version=1})} (19.0,-1.35);
+\draw[ret] (12.2,-1.85) -- node[stepLbl, above=1pt, text=m2dTeal] {3. Constant-time \texttt{scrypt} OK $\rightarrow$ Set-Cookie \texttt{m2d\_session} (\texttt{ver=1}, \texttt{HttpOnly}, \texttt{Secure})} (0,-1.85);
+
+% Phase 2: Password change / Revoke all on Device A
+\draw[msg, draw=m2dGreen] (0,-2.65) -- node[stepLbl, above=1pt, text=m2dGreen] {4. \texttt{POST /api/auth/password} (or \texttt{/api/auth/revoke-all})} (12.2,-2.65);
+\draw[msg, draw=m2dGreen] (12.2,-3.05) -- node[stepLbl, above=1pt, text=m2dGreen] {5. Update \texttt{password\_hash} + \textbf{increment \texttt{token\_version: 1 $\rightarrow$ 2}}} (19.0,-3.05);
+\draw[ret] (12.2,-3.55) -- node[stepLbl, above=1pt, text=m2dTeal] {6. Re-issue fresh \texttt{m2d\_session} (\texttt{ver=2}) for Device A} (0,-3.55);
+
+% Phase 3: Old Device B tries to sync with stolen v1 cookie
+\draw[msg, draw=m2dRose] (5.4,-4.25) -- node[stepLbl, above=1pt, text=m2dRose] {7. \texttt{GET/PUT /api/sync} with stale cookie (\texttt{ver=1})} (12.2,-4.25);
+\draw[msg, draw=m2dRose] (12.2,-4.60) -- node[stepLbl, above=1pt, text=m2dRose] {8. Compare \texttt{ver (1)} $\neq$ \texttt{token\_version (2)}} (19.0,-4.60);
+\draw[rej] (12.2,-5.05) -- node[stepLbl, above=1pt, text=m2dRose] {9. \textbf{401 Unauthorized} + \texttt{Set-Cookie: Max-Age=0} (instant revocation)} (5.4,-5.05);
+
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{8pt}
+
+% --- BOTTOM HALF: THREAT MODEL & SECURITY CONTROLS MATRIX ---
+\begin{center}
+\begin{minipage}{\textwidth}
+  {\normalsize\bfseries\textcolor{m2dNavy}{Security Controls Scorecard \& Verification Matrix}}\\[4pt]
+  \renewcommand{\arraystretch}{1.24}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{m2dNavy}\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X >{\bfseries\color{m2dGreen}\raggedright\arraybackslash}p{2.3cm}}
+    \toprule
+    \rowcolor{m2dBg}
+    \textbf{Security Control} & \textbf{Threat Mitigated} & \textbf{Enforcement Mechanism \& Source File} & \textbf{Status} \\
+    \midrule
+    Strict CSP + HSTS + Framing Headers &
+    XSS script injection, clickjacking, MIME sniffing, protocol downgrade &
+    Externalized pre-paint script (\texttt{public/theme-init.js}) enables \texttt{script-src 'self'} with zero \texttt{'unsafe-inline'}; HSTS 2yr preload, \texttt{X-Frame-Options: DENY}, \texttt{nosniff} in \texttt{vercel.json}. &
+    Enforced at Edge \\
+    \addlinespace[2pt]
+    Origin/Host CSRF Guard + \texttt{SameSite=Lax} &
+    Cross-site request forgery on login, sync, password change, deletion &
+    \texttt{assertSameOrigin()} in \texttt{api/\_lib/http.ts} validates \texttt{Origin}/\texttt{Referer} against request \texttt{Host} on all \texttt{POST}/\texttt{PUT}/\texttt{DELETE} routes (\texttt{403} on mismatch). &
+    Enforced + Tested \\
+    \addlinespace[2pt]
+    Postgres Sliding-Window Rate Limiter &
+    Credential stuffing, brute-force login, signup/password-change abuse &
+    Atomic upsert in \texttt{auth\_rate\_limits} (\texttt{api/\_lib/rateLimit.ts}) keyed by email and SHA-256 hashed IP; returns \texttt{429} + \texttt{Retry-After}; resets per-email counter on valid login. &
+    Enforced in DB \\
+    \addlinespace[2pt]
+    Constant-Time \texttt{scrypt} + Salted Hash &
+    Password cracking, rainbow tables, timing-based email enumeration &
+    \texttt{scryptSync} ($N{=}16384, r{=}8, p{=}1, 64\text{B}$) + 16B random salt + \texttt{timingSafeEqual}; missing accounts execute \texttt{runDummyPasswordCheck()} (\texttt{api/\_lib/auth.ts}). &
+    Enforced + Tested \\
+    \addlinespace[2pt]
+    Server-Side \texttt{token\_version} Revocation &
+    Lost/stolen device cookie persistence, compromised passwords &
+    \texttt{verifyActiveUserSession()} verifies HMAC signature + \texttt{cookie.ver == users.token\_version} on every protected API call; supports Change Password, Sign Out All Devices, Delete Account. &
+    Enforced in DB \\
+    \addlinespace[2pt]
+    Data Isolation \& Cache Hygiene &
+    SQL injection, cross-user IDOR, offline/shared-device data leaks &
+    Parameterized SQL only, \texttt{session.uid}-scoped queries, TLS to Railway Postgres 18.7, \texttt{Cache-Control: no-store} on \texttt{/api/*}, SW \texttt{more2day-v5} skips \texttt{/api/*}, Sign Out wipes \texttt{localStorage}. &
+    Verified Live \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+\end{center}
+
+\end{document}

@@ -1,0 +1,392 @@
+\documentclass[10pt,landscape]{article}
+
+\usepackage[letterpaper,landscape,top=0.42in,left=0.45in,right=0.45in,bottom=0.58in,footskip=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[table]{xcolor}
+\usepackage{amssymb}
+\usepackage{eurosym}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  fit,
+  backgrounds,
+  calc,
+  shadows.blur
+}
+
+% --- more2day Brand Palette ---
+\definecolor{m2dNavy}{HTML}{1E2438}
+\definecolor{m2dNavySoft}{HTML}{2B334E}
+\definecolor{m2dBg}{HTML}{F3F5F8}
+\definecolor{m2dMint}{HTML}{8CE3CB}
+\definecolor{m2dTeal}{HTML}{155E63}
+\definecolor{m2dAqua}{HTML}{CCEFEF}
+\definecolor{m2dAquaBg}{HTML}{E9F8F8}
+\definecolor{m2dBlue}{HTML}{3156A8}
+\definecolor{m2dLavender}{HTML}{D7E3FA}
+\definecolor{m2dLavenderBg}{HTML}{EEF3FD}
+\definecolor{m2dAmber}{HTML}{8A5300}
+\definecolor{m2dSand}{HTML}{F9E6BE}
+\definecolor{m2dSandBg}{HTML}{FDF5E2}
+\definecolor{m2dGreen}{HTML}{11684E}
+\definecolor{m2dSage}{HTML}{DFEEC7}
+\definecolor{m2dSageBg}{HTML}{F1F8E6}
+\definecolor{m2dRose}{HTML}{B91C1C}
+\definecolor{m2dRoseBg}{HTML}{FEE2E2}
+\definecolor{m2dSlate}{HTML}{54607A}
+\definecolor{m2dBorder}{HTML}{CBD5E1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{m2dBorder}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\scriptsize\textcolor{m2dSlate}{\href{https://more2day.com/}{https://more2day.com/}}}
+\fancyfoot[C]{\scriptsize\textcolor{m2dSlate}{more2day $\cdot$ Property of Odelabs LLC}}
+\fancyfoot[R]{\scriptsize\textcolor{m2dSlate}{Page \thepage\ of 2}}
+\setlength{\parindent}{0pt}
+
+% --- Reusable Header ---
+\newcommand{\moreTwoDayHeader}[2]{%
+  \noindent\begin{tikzpicture}
+    \node[
+      fill=m2dNavy,
+      text=white,
+      rounded corners=10pt,
+      minimum width=\textwidth,
+      inner xsep=14pt,
+      inner ysep=8pt,
+      anchor=north west
+    ] (hdr) {
+      \begin{minipage}{\dimexpr\textwidth-28pt\relax}
+        \begin{minipage}[c]{0.68\linewidth}
+          {\Large\bfseries \textcolor{m2dMint}{+} more2day}\quad
+          {\large\bfseries #1}\\[2pt]
+          {\footnotesize\textcolor{m2dLavender}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.30\linewidth}
+          \raggedleft
+          {\small\bfseries\textcolor{m2dMint}{Built for you $\cdot$ Win every day}}
+        \end{minipage}
+      \end{minipage}
+    };
+  \end{tikzpicture}
+  \vspace{8pt}
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: END-TO-END USER WORKFLOW (ENTRY -> SETUP -> DAILY LOOP -> SYNC)
+% ============================================================================
+\moreTwoDayHeader{End-to-End Application Workflow}{Onboarding Paths, Multi-Day-Off Setup, Offline-First Daily Loop \& Cloud Sync}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  basebox/.style={
+    rectangle,
+    rounded corners=8pt,
+    draw=m2dBorder,
+    line width=0.85pt,
+    align=left,
+    inner sep=8pt,
+    blur shadow={shadow blur steps=4, shadow xshift=0.6pt, shadow yshift=-1pt, shadow opacity=12}
+  },
+  entry/.style={basebox, fill=m2dNavy, text=white, draw=m2dNavy, text width=3.2cm, align=center},
+  pathA/.style={basebox, fill=m2dAquaBg, draw=m2dTeal, text=m2dNavy, text width=4.4cm},
+  pathB/.style={basebox, fill=m2dLavenderBg, draw=m2dBlue, text=m2dNavy, text width=4.4cm},
+  pathC/.style={basebox, fill=m2dSandBg, draw=m2dAmber, text=m2dNavy, text width=4.4cm},
+  wizard/.style={basebox, fill=white, draw=m2dNavy, line width=1pt, text=m2dNavy, text width=4.8cm},
+  dashbox/.style={basebox, fill=m2dSageBg, draw=m2dGreen, line width=1.1pt, text=m2dNavy, text width=4.8cm},
+  action/.style={basebox, fill=white, draw=m2dBorder, text=m2dNavy, text width=4.7cm},
+  cloud/.style={basebox, fill=m2dNavySoft, text=white, draw=m2dNavy, text width=4.7cm},
+  signout/.style={basebox, fill=m2dRoseBg, draw=m2dRose, text=m2dNavy, text width=4.7cm},
+  flow/.style={->, line width=1.1pt, draw=m2dSlate, rounded corners=5pt},
+  cloudFlow/.style={<->, line width=1.1pt, draw=m2dTeal, dashed, rounded corners=5pt},
+  labelTxt/.style={font=\scriptsize\bfseries, fill=white, inner sep=2.5pt, text=m2dSlate, align=center}
+]
+
+% --- COLUMN 1: ENTRY ---
+\node[entry] (landing) at (0,0) {
+  {\small\bfseries Landing Page}\\[3pt]
+  \scriptsize Live goal preview\\
+  (\$150--\$500/day)\\
+  Monthly \& daily stack
+};
+
+% --- COLUMN 2: THREE ENTRY PATHS ---
+\node[pathA] (pathA) at (5.3, 3.8) {\raggedright
+  \textcolor{m2dTeal}{\bfseries Path A: New Account}\\[3pt]
+  \scriptsize
+  1. Tap \textbf{Sign in $\rightarrow$ Create Account}\\
+  2. Enter Name (opt), Email, Password\\
+  3. \texttt{POST /api/auth/register}\\
+  4. Sets \texttt{m2d\_session} HttpOnly cookie
+};
+
+\node[pathB] (pathB) at (5.3, 0.0) {\raggedright
+  \textcolor{m2dBlue}{\bfseries Path B: Returning User}\\[3pt]
+  \scriptsize
+  1. Tap \textbf{Sign in} (or active cookie auto-restores via \texttt{GET /api/auth/me})\\
+  2. \texttt{POST /api/auth/login} loads Postgres\\
+  3. \textbf{Skips Setup Wizard} if onboarded
+};
+
+\node[pathC] (pathC) at (5.3, -3.8) {\raggedright
+  \textcolor{m2dAmber}{\bfseries Path C: Guest / Try-First}\\[3pt]
+  \scriptsize
+  1. Tap \textbf{Start my \$300/day plan}\\
+  2. Zero signup wall; runs locally\\
+  3. Generic greeting (\textit{``Good morning''})\\
+  4. Migrate anytime via \textbf{Sync to cloud}
+};
+
+% --- COLUMN 3: SETUP WIZARD & TODAY DASHBOARD ---
+\node[wizard] (setup) at (12.6, 2.9) {\raggedright
+  \textcolor{m2dNavy}{\bfseries 15-Second Setup Wizard}\\[3pt]
+  \scriptsize
+  $\bullet$ \textbf{Daily Minimum:} \$150--\$500 or custom\\
+  $\bullet$ \textbf{Usual Days Off:} Tap \textbf{0--6} days (\texttt{Sun}--\texttt{Sat})\\
+  \quad or presets (\textit{Sun off}, \textit{Sat \& Sun}, \textit{None})\\
+  $\bullet$ \textbf{Currency:} \$, \pounds, \euro, \yen, A\$, C\$\\
+  $\bullet$ Returning? Header \textbf{Sign in} shortcut
+};
+
+\node[dashbox] (dashboard) at (12.6, -1.6) {\raggedright
+  \textcolor{m2dGreen}{\bfseries Today Dashboard (Core Loop)}\\[3pt]
+  \scriptsize
+  $\bullet$ \textbf{Today's Mission:} Remaining \$ to win day\\
+  $\bullet$ \textbf{Log Income Modal} or 1-tap quick chips\\
+  $\bullet$ \textbf{Week Strip:} Toggle \textbf{1+ days off} per week\\
+  $\bullet$ \textbf{Sick / Holiday:} Excused \$0 day (keeps streak)\\
+  $\bullet$ \textbf{Reports:} Weekly \& Monthly shortfalls + net
+};
+
+% --- COLUMN 4: SYNC, MULTI-DEVICE & SIGN OUT ---
+\node[action] (offline) at (20.4, 3.3) {\raggedright
+  \textcolor{m2dTeal}{\bfseries Offline-First Local Write}\\[3pt]
+  \scriptsize
+  1. Instant write to \texttt{localStorage}\\
+  2. Works with zero cell signal (iOS PWA)\\
+  3. If signed in: debounced \textbf{650ms} push\\
+  4. If offline: queues \& auto-flushes online
+};
+
+\node[cloud] (postgres) at (20.4, -0.4) {\raggedright
+  \textcolor{m2dMint}{\bfseries Cloud Sync (Railway Postgres 18)}\\[3pt]
+  \scriptsize
+  $\bullet$ \texttt{PUT /api/sync} upserts JSONB state\\
+  $\bullet$ \texttt{GET /api/sync} on tab refocus (Phone $\leftrightarrow$ Mac)\\
+  $\bullet$ Header shows \textbf{Synced / Syncing / Offline}\\
+  $\bullet$ Manual \textbf{Sync Now} in Settings
+};
+
+\node[signout] (logout) at (20.4, -4.1) {\raggedright
+  \textcolor{m2dRose}{\bfseries Clean Sign Out (Shared-Device Safe)}\\[3pt]
+  \scriptsize
+  1. Flushes any pending push to Postgres\\
+  2. \texttt{POST /api/auth/logout} clears cookie\\
+  3. Clears local cache (no leftover name/data)\\
+  4. Returns cleanly to \textbf{Landing Page}
+};
+
+% --- STAGE BACKGROUND LANES ---
+\begin{scope}[on background layer]
+  \node[
+    fit=(pathA)(pathB)(pathC),
+    fill=m2dBg,
+    draw=m2dBorder,
+    dashed,
+    rounded corners=12pt,
+    inner sep=10pt,
+    label={[font=\scriptsize\bfseries, text=m2dSlate]above:STAGE 1: ENTRY \& AUTHENTICATION}
+  ] {};
+  \node[
+    fit=(setup)(dashboard),
+    fill=m2dBg,
+    draw=m2dBorder,
+    dashed,
+    rounded corners=12pt,
+    inner sep=10pt,
+    label={[font=\scriptsize\bfseries, text=m2dSlate]above:STAGE 2: PLAN SETUP \& DAILY EXECUTION}
+  ] {};
+  \node[
+    fit=(offline)(postgres)(logout),
+    fill=m2dBg,
+    draw=m2dBorder,
+    dashed,
+    rounded corners=12pt,
+    inner sep=10pt,
+    label={[font=\scriptsize\bfseries, text=m2dSlate]above:STAGE 3: PERSISTENCE, SYNC \& SESSION EXIT}
+  ] {};
+\end{scope}
+
+% --- CLEAN ORTHOGONAL ARROWS (ZERO OVERLAP) ---
+% Landing -> 3 Paths
+\draw[flow] (landing.north) |- (pathA.west);
+\draw[flow] (landing.east) -- (pathB.west);
+\draw[flow] (landing.south) |- (pathC.west);
+
+% Path A -> Setup Wizard
+\draw[flow, draw=m2dTeal] (pathA.east) -- ++(0.75,0) |- ($(setup.west)+(0,0.45)$);
+
+% Path B -> Dashboard directly (skip setup)
+\draw[flow, draw=m2dBlue] (pathB.east) -- ++(1.15,0) |- node[labelTxt, pos=0.25, fill=white] {Skips\\setup} ($(dashboard.west)+(0,0.55)$);
+
+% Path C -> Setup Wizard
+\draw[flow, draw=m2dAmber] (pathC.east) -- ++(0.55,0) |- ($(setup.west)+(0,-0.55)$);
+
+% Setup -> Dashboard
+\draw[flow, draw=m2dNavy, line width=1.2pt] (setup.south) -- node[labelTxt, right=4pt] {Start Winning} (dashboard.north);
+
+% Dashboard -> Offline Write -> Postgres
+\draw[flow, draw=m2dGreen] ($(dashboard.east)+(0,0.65)$) -- ++(1.1,0) |- node[labelTxt, pos=0.25] {Log / Edit} (offline.west);
+\draw[cloudFlow] (offline.south) -- node[labelTxt, right=4pt] {\texttt{PUT /api/sync}} (postgres.north);
+
+% Postgres <-> Dashboard (refocus pull)
+\draw[cloudFlow] ($(postgres.west)+(0,0.35)$) -- ++(-1.25,0) |- node[labelTxt, pos=0.25] {Pull on\\focus} ($(dashboard.east)+(0,0.15)$);
+
+% Guest upgrade from Dashboard -> Postgres (cleanly below Pull on focus)
+\draw[flow, draw=m2dAmber, dashed] ($(dashboard.east)+(0,-1.25)$) -- ++(1.25,0) |- node[labelTxt, pos=0.25] {Guest $\rightarrow$\\Sync cloud} ($(postgres.west)+(0,-1.05)$);
+
+% Dashboard -> Sign Out (clean 90-degree orthogonal drop)
+\draw[flow, draw=m2dRose] (dashboard.south) |- node[labelTxt, pos=0.72, above=2pt] {Settings $\rightarrow$ Sign Out} (logout.west);
+
+% Sign Out -> Landing (clean bottom return loop)
+\draw[flow, draw=m2dRose, dotted, line width=1.1pt] (logout.south) -- ++(0,-0.65) -| node[labelTxt, pos=0.25, fill=white] {Clean reset $\rightarrow$ Landing Page (zero leftover name or data)} (landing.south);
+
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+
+% ============================================================================
+% PAGE 2: SYSTEM ARCHITECTURE & "WHAT TO SET & WHEN" MATRIX
+% ============================================================================
+\moreTwoDayHeader{System Architecture \& Onboarding Settings Matrix}{Browser PWA $\leftrightarrow$ Vercel Serverless Functions $\leftrightarrow$ Railway PostgreSQL 18.7}
+
+\vspace{2pt}
+
+% --- TOP HALF: 3-TIER ARCHITECTURE DIAGRAM ---
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  tier/.style={
+    rectangle,
+    rounded corners=10pt,
+    line width=1pt,
+    align=left,
+    inner sep=10pt,
+    text width=6.6cm,
+    minimum height=4.2cm,
+    blur shadow={shadow blur steps=4, shadow xshift=0.6pt, shadow yshift=-1pt, shadow opacity=12}
+  },
+  arrow/.style={<->, line width=1.25pt, draw=m2dNavy},
+  lbl/.style={font=\scriptsize\bfseries, align=center, fill=white, inner sep=3pt, text=m2dNavy}
+]
+
+\node[tier, fill=m2dAquaBg, draw=m2dTeal] (client) at (0,0) {\raggedright
+  {\small\bfseries\textcolor{m2dTeal}{1. Client PWA (iPhone / Android / Desktop)}}\\[4pt]
+  \scriptsize
+  $\bullet$ \textbf{Stack:} Vite + React 19 + TypeScript + Tailwind v4\\
+  $\bullet$ \textbf{Local Cache:} \texttt{localStorage} (\texttt{more2day:data:v1})\\
+  \quad enables instant cold-start \& offline logging\\
+  $\bullet$ \textbf{Service Worker (\texttt{more2day-v4}):}\\
+  \quad Cache-first immutable \texttt{/assets/*}\\
+  \quad Fast 1.5s nav timeout for iOS Safari PWA\\
+  \quad \textbf{Explicitly bypasses \texttt{/api/*}} (never cached)\\
+  $\bullet$ \textbf{Auth Sync Hook:} Debounced push (650ms),\\
+  \quad online reconnect flush, tab-refocus pull
+};
+
+\node[tier, fill=m2dLavenderBg, draw=m2dBlue] (api) at (10.3,0) {\raggedright
+  {\small\bfseries\textcolor{m2dBlue}{2. Vercel Serverless API (\texttt{more2day.com})}}\\[4pt]
+  \scriptsize
+  $\bullet$ \texttt{GET  /api/health} --- Live Postgres ping + schema init\\
+  $\bullet$ \texttt{POST /api/auth/register} --- \texttt{scrypt} hash + seed state\\
+  $\bullet$ \texttt{POST /api/auth/login} --- Verify + preserve guest data\\
+  $\bullet$ \texttt{POST /api/auth/logout} --- Clear \texttt{m2d\_session}\\
+  $\bullet$ \texttt{GET  /api/auth/me} --- Validate HMAC cookie + state\\
+  $\bullet$ \texttt{GET/PUT /api/sync} --- Upsert JSONB state (\texttt{no-store})\\[3pt]
+  \textbf{Security:} 16B random salt + \texttt{scryptSync},\\
+  HMAC-SHA256 \texttt{HttpOnly; SameSite=Lax; Secure} cookie
+};
+
+\node[tier, fill=m2dNavy, draw=m2dNavy, text=white] (db) at (20.6,0) {\raggedright
+  {\small\bfseries\textcolor{m2dMint}{3. Railway PostgreSQL 18.7 (\texttt{alert-courtesy})}}\\[4pt]
+  \scriptsize
+  $\bullet$ \textbf{Connection:} Public TLS TCP Proxy\\
+  \quad (\texttt{yamabiko.proxy.rlwy.net:53451} $\rightarrow$ \texttt{5432})\\
+  $\bullet$ \textbf{Storage:} Persistent \texttt{postgres-volume} (\texttt{us-west2})\\[4pt]
+  \textcolor{m2dMint}{\bfseries Table \texttt{users}:}\\
+  \texttt{id (UUID PK), email (UNIQUE),}\\
+  \texttt{password\_hash, display\_name, created\_at}\\[4pt]
+  \textcolor{m2dMint}{\bfseries Table \texttt{user\_app\_state}:}\\
+  \texttt{user\_id (PK FK $\rightarrow$ users), data (JSONB), updated\_at}
+};
+
+\draw[arrow] (client.east) -- node[lbl, above=4pt] {HTTPS + Cookie\\\texttt{credentials: include}} (api.west);
+\draw[arrow, draw=m2dTeal] (api.east) -- node[lbl, above=4pt] {TLS \texttt{pg.Pool}\\\texttt{DATABASE\_URL}} (db.west);
+
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{8pt}
+
+% --- BOTTOM HALF: WHAT THE USER SETS & WHEN ---
+\begin{center}
+\begin{minipage}{\textwidth}
+  {\normalsize\bfseries\textcolor{m2dNavy}{What the User Sets \& When (Progressive Disclosure Policy)}}\\[5pt]
+  \renewcommand{\arraystretch}{1.28}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{m2dNavy}\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{m2dBg}
+    \textbf{Stage / Timing} & \textbf{User Configures} & \textbf{Product Behavior \& Rationale} \\
+    \midrule
+    \textcolor{m2dTeal}{1. Account Creation}\newline{\scriptsize\normalfont(Optional / Anytime)} &
+    Email, Password (8+ chars), First Name (optional) &
+    Only required for cross-device cloud sync. Never blocks trying the app in Guest Mode. No personal name is displayed in greetings until signed in. \\
+    \addlinespace[3pt]
+    \textcolor{m2dBlue}{2. Before First Use}\newline{\scriptsize\normalfont(15-sec Setup Wizard, once)} &
+    $\bullet$ Daily minimum target (e.g., \$300/day)\newline
+    $\bullet$ Usual days off (\textbf{0 to 6} weekdays, e.g., Sun or Sat \& Sun)\newline
+    $\bullet$ Currency symbol (\$, \pounds, \euro, \yen, A\$, C\$) &
+    Minimum inputs required so daily floors, weekly targets (e.g., 5d = \$1,500 or 6d = \$1,800), monthly targets, and shortfalls are accurate from Day 1. Returning signed-in users skip this step automatically. \\
+    \addlinespace[3pt]
+    \textcolor{m2dGreen}{3. During Daily Use}\newline{\scriptsize\normalfont(Today Dashboard)} &
+    $\bullet$ Income entries + 1-tap source tags (\textit{Day Job}, \textit{Uber/Lyft}, \textit{Delivery}, \textit{Tips})\newline
+    $\bullet$ Per-week \textbf{Set as Day Off / Workday} toggles (1+ days)\newline
+    $\bullet$ \textbf{Sick / Holiday} excused days (\$0 target) &
+    Zero-scroll modal \& 1-tap chips make logging take under 3 seconds. Per-week rest-day overrides adjust that week's target without altering the user's default schedule or breaking streaks. \\
+    \addlinespace[3pt]
+    \textcolor{m2dAmber}{4. Later in Settings}\newline{\scriptsize\normalfont(Smart defaults pre-applied)} &
+    $\bullet$ Week start day (default: Monday)\newline
+    $\bullet$ Light / Dark theme toggle\newline
+    $\bullet$ Update targets (effective-dated via \texttt{targetHistory})\newline
+    $\bullet$ JSON backup/restore, Sync Now, Sign Out &
+    Changing your daily minimum later only applies from today forward so historical weekly/monthly reports stay accurate. Sign Out flushes to Postgres and wipes local cache for privacy. \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+\end{center}
+
+\end{document}

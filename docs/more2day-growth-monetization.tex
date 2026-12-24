@@ -1,0 +1,340 @@
+\documentclass[10pt,landscape]{article}
+
+\usepackage[letterpaper,landscape,top=0.42in,left=0.45in,right=0.45in,bottom=0.58in,footskip=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  fit,
+  backgrounds,
+  calc,
+  shadows.blur
+}
+
+% --- more2day Brand Palette ---
+\definecolor{m2dNavy}{HTML}{1E2438}
+\definecolor{m2dNavySoft}{HTML}{2B334E}
+\definecolor{m2dBg}{HTML}{F3F5F8}
+\definecolor{m2dMint}{HTML}{8CE3CB}
+\definecolor{m2dTeal}{HTML}{155E63}
+\definecolor{m2dAqua}{HTML}{CCEFEF}
+\definecolor{m2dAquaBg}{HTML}{E9F8F8}
+\definecolor{m2dBlue}{HTML}{3156A8}
+\definecolor{m2dLavender}{HTML}{D7E3FA}
+\definecolor{m2dLavenderBg}{HTML}{EEF3FD}
+\definecolor{m2dAmber}{HTML}{8A5300}
+\definecolor{m2dSand}{HTML}{F9E6BE}
+\definecolor{m2dSandBg}{HTML}{FDF5E2}
+\definecolor{m2dGreen}{HTML}{11684E}
+\definecolor{m2dSage}{HTML}{DFEEC7}
+\definecolor{m2dSageBg}{HTML}{F1F8E6}
+\definecolor{m2dRose}{HTML}{B91C1C}
+\definecolor{m2dRoseBg}{HTML}{FEE2E2}
+\definecolor{m2dSlate}{HTML}{54607A}
+\definecolor{m2dBorder}{HTML}{CBD5E1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{m2dBorder}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\scriptsize\textcolor{m2dSlate}{\href{https://more2day.com/}{https://more2day.com/}}}
+\fancyfoot[C]{\scriptsize\textcolor{m2dSlate}{more2day $\cdot$ Property of Odelabs LLC}}
+\fancyfoot[R]{\scriptsize\textcolor{m2dSlate}{Page \thepage\ of 2}}
+\setlength{\parindent}{0pt}
+
+% --- Reusable Header ---
+\newcommand{\moreTwoDayGrowthHeader}[2]{%
+  \noindent\begin{tikzpicture}
+    \node[
+      fill=m2dNavy,
+      text=white,
+      rounded corners=10pt,
+      minimum width=\textwidth,
+      inner xsep=14pt,
+      inner ysep=8pt,
+      anchor=north west
+    ] (hdr) {
+      \begin{minipage}{\dimexpr\textwidth-28pt\relax}
+        \begin{minipage}[c]{0.68\linewidth}
+          {\Large\bfseries \textcolor{m2dMint}{+} more2day}\quad
+          {\large\bfseries #1}\\[2pt]
+          {\footnotesize\textcolor{m2dLavender}{#2}}
+        \end{minipage}\hfill
+        \begin{minipage}[c]{0.30\linewidth}
+          \raggedleft
+          {\small\bfseries\textcolor{m2dMint}{Built for you $\cdot$ Win every day}}
+        \end{minipage}
+      \end{minipage}
+    };
+  \end{tikzpicture}
+  \vspace{8pt}
+}
+
+\begin{document}
+
+% ============================================================================
+% PAGE 1: ACQUISITION -> ACTIVATION -> HABIT LOOP -> MONETIZATION FLYWHEEL
+% ============================================================================
+\moreTwoDayGrowthHeader{Growth, Retention \& Monetization Playbook}{How to Acquire Daily Earners at \$0 CAC, Build a 7-Day Habit Loop \& Convert to more2day Pro}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  stage/.style={
+    rectangle,
+    rounded corners=10pt,
+    line width=1pt,
+    align=left,
+    inner sep=9pt,
+    text width=5.15cm,
+    minimum height=5.55cm,
+    blur shadow={shadow blur steps=4, shadow xshift=0.6pt, shadow yshift=-1pt, shadow opacity=12}
+  },
+  trigger/.style={
+    rectangle,
+    rounded corners=8pt,
+    fill=white,
+    draw=m2dNavy,
+    line width=0.85pt,
+    align=left,
+    inner sep=7pt,
+    text width=7.2cm,
+    blur shadow={shadow blur steps=3, shadow xshift=0.5pt, shadow yshift=-0.8pt, shadow opacity=10}
+  },
+  flow/.style={->, line width=1.35pt, draw=m2dNavy},
+  viral/.style={->, line width=1.2pt, draw=m2dTeal, dashed, rounded corners=8pt},
+  lbl/.style={font=\scriptsize\bfseries, fill=white, inner sep=3pt, text=m2dTeal}
+]
+
+% --- 4 MAIN FUNNEL STAGES ---
+\node[stage, fill=m2dAquaBg, draw=m2dTeal] (S1) at (0,0) {\raggedright
+  {\small\bfseries\textcolor{m2dTeal}{1. Get Users In (\$0 Acquisition)}}\\[3pt]
+  \scriptsize
+  \textbf{Core Positioning:}\\
+  \textit{``Make \$7,800/mo by winning one \$300 day at a time''} (not a boring budget app).\\[4pt]
+  \textbf{Target Daily Earners:}\\
+  $\bullet$ Uber, Lyft, DoorDash, Instacart drivers\\
+  $\bullet$ Barbers, stylists, nurses (PRN), freelancers, side-hustlers\\[4pt]
+  \textbf{Free Distribution Channels:}\\
+  $\bullet$ Authentic maker screenshots in \texttt{r/uberdrivers}, \texttt{r/doordash\_drivers}, \texttt{r/sidehustle} \& FB driver groups\\
+  $\bullet$ 15-sec TikTok/Reels showing the daily stack (\$150 job + \$100 Uber + \$50 tips)
+};
+
+\node[stage, fill=m2dSandBg, draw=m2dAmber] (S2) at (6.3,0) {\raggedright
+  {\small\bfseries\textcolor{m2dAmber}{2. Zero-Friction First Win}}\\[3pt]
+  \scriptsize
+  \textbf{No Signup Wall on Day 1:}\\
+  $\bullet$ Visitors pick a daily goal on \texttt{more2day.com} and enter Guest Mode in 10 seconds\\[4pt]
+  \textbf{Instant Emotional Payoff:}\\
+  $\bullet$ Log first shift in 3 seconds via modal or 1-tap quick chips (\texttt{+\$150 Day Job})\\
+  $\bullet$ Progress bar jumps immediately and shows exact dollars left to head home\\[4pt]
+  \textbf{PWA Home-Screen Lock-In:}\\
+  $\bullet$ Prompt \textit{Add to Home Screen} after 2nd logged shift so icon lives on their phone
+};
+
+\node[stage, fill=m2dLavenderBg, draw=m2dBlue] (S3) at (12.6,0) {\raggedright
+  {\small\bfseries\textcolor{m2dBlue}{3. Get Hooked (7-Day Habit Loop)}}\\[3pt]
+  \scriptsize
+  \textbf{Why Users Open 3$\times$ a Day:}\\
+  $\bullet$ \textbf{Evening Nudge (8 PM):} \textit{``\$45 left to win Tuesday \& keep your 5-day streak!''}\\
+  $\bullet$ \textbf{Day-Won Dopamine:} Mint glow + subtle celebration at 100\% daily floor\\
+  $\bullet$ \textbf{Named Money Goal:} Tie daily wins to a personal milestone (\textit{``Pay off \$4,500 card''})\\
+  $\bullet$ \textbf{Shareable Win Card:} 1-tap image (\textit{``6/6 Days Won $\cdot$ 12-Day Streak''}, hide \$ optional)\\[4pt]
+  \textbf{Switching Cost:}\\
+  $\bullet$ 14+ days of shifts, streaks \& carryover balances create strong retention
+};
+
+\node[stage, fill=m2dNavy, draw=m2dNavy, text=white] (S4) at (18.9,0) {\raggedright
+  {\small\bfseries\textcolor{m2dMint}{4. Monetize (more2day Pro)}}\\[3pt]
+  \scriptsize
+  \textbf{Simple, No-Brainer Price:}\\
+  $\bullet$ \textbf{\$4.99 / month} or \textbf{\$39 / year}\\
+  $\bullet$ Founding Launch Deal: \textbf{\$29 / year}\\
+  \quad (\textit{10 minutes of one \$300 shift!})\\[4pt]
+  \textbf{What Unlocks with Pro:}\\
+  $\bullet$ Unlimited multi-month \& yearly history\\
+  $\bullet$ Unlimited multi-device Cloud Sync\\
+  $\bullet$ \textbf{Net Profit Mode:} Gas, fees \& mileage\\
+  $\bullet$ Auto 20\% tax set-aside + CSV/PDF export\\
+  $\bullet$ Custom smart evening reminders\\[4pt]
+  \textcolor{m2dMint}{\bfseries Free Forever Core keeps word-of-mouth alive}
+};
+
+% --- FORWARD FUNNEL ARROWS ---
+\draw[flow] (S1.east) -- (S2.west);
+\draw[flow] (S2.east) -- (S3.west);
+\draw[flow] (S3.east) -- (S4.west);
+
+% --- VIRAL REFERRAL LOOP (TOP) ---
+\draw[viral] (S3.north) -- ++(0,0.85) -| node[lbl, pos=0.25] {Viral Referral Loop: Users share ``Week Won / 12-Day Streak'' cards with \texttt{more2day.com} watermark} (S1.north);
+
+% --- BACKGROUND FUNNEL CONTAINER ---
+\begin{scope}[on background layer]
+  \node[
+    fit=(S1)(S2)(S3)(S4),
+    fill=m2dBg,
+    draw=m2dBorder,
+    dashed,
+    rounded corners=13pt,
+    inner sep=11pt
+  ] {};
+\end{scope}
+
+% --- BOTTOM STRIP: 3 HIGH-CONVERSION UPGRADE TRIGGERS ---
+\node[font=\footnotesize\bfseries, text=m2dNavy, anchor=west] at (-2.75, -3.75) {Natural Upgrade Triggers (Never Paywall on Day 1 --- Ask Right After Delivering Value):};
+
+\node[trigger, fill=m2dSageBg, draw=m2dGreen] (TR1) at (1.05, -4.75) {\raggedright
+  \textcolor{m2dGreen}{\bfseries Trigger A: First ``Week Won'' or 7-Day Streak}\\[2pt]
+  \scriptsize
+  \textit{``You just won your \$1,800 week! Protect your history and sync across devices with Pro --- 7 days free.''}
+};
+
+\node[trigger, fill=m2dLavenderBg, draw=m2dBlue] (TR2) at (9.45, -4.75) {\raggedright
+  \textcolor{m2dBlue}{\bfseries Trigger B: History > 30 Days or Tax Export}\\[2pt]
+  \scriptsize
+  Shown when tapping a past month, Year-to-Date totals, or downloading a CSV/PDF summary for taxes.
+};
+
+\node[trigger, fill=m2dSandBg, draw=m2dAmber] (TR3) at (17.85, -4.75) {\raggedright
+  \textcolor{m2dAmber}{\bfseries Trigger C: Multi-Device Sync (5+ Shifts Logged)}\\[2pt]
+  \scriptsize
+  Users who already logged 5+ shifts locally see one-tap upgrade to sync phone $\leftrightarrow$ laptop + cloud backup.
+};
+
+\end{tikzpicture}%
+}
+\end{center}
+
+\newpage
+
+% ============================================================================
+% PAGE 2: FREEMIUM PRICING TIERS & 30-DAY EXECUTION ROADMAP
+% ============================================================================
+\moreTwoDayGrowthHeader{Freemium Pricing Structure \& 30-Day Launch Roadmap}{Balancing Free Viral Growth With High-Margin Pro Conversion via Stripe + Railway Postgres}
+
+\vspace{2pt}
+
+% --- TOP HALF: FREE VS PRO MATRIX ---
+\begin{center}
+\begin{minipage}{\textwidth}
+  {\normalsize\bfseries\textcolor{m2dNavy}{Tier Breakdown: Free Forever (Hook \& Growth Engine) vs. more2day Pro (\$4.99/mo or \$39/yr)}}\\[4pt]
+  \renewcommand{\arraystretch}{1.24}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{m2dNavy}\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{m2dBg}
+    \textbf{Capability} & \textbf{Free Forever (Growth Hook)} & \textbf{more2day Pro (\$4.99/mo $\cdot$ \$39/yr)} & \textbf{Why Users Upgrade} \\
+    \midrule
+    Daily Floor \& Today's Mission &
+    Unlimited daily logging, quick-add chips, Light/Dark themes &
+    Everything in Free + named personal milestone countdown &
+    Keeps viral word-of-mouth frictionless while Pro adds emotional goal focus. \\
+    \addlinespace[2pt]
+    Schedule Flexibility &
+    Multi-day-off (0--6d), per-week toggles, Sick/Holiday, per-day goal overrides &
+    Same full flexibility + custom evening push reminders &
+    Reminders protect winning streaks on busy nights. \\
+    \addlinespace[2pt]
+    History \& Reports &
+    Current week + rolling 14--30 day view &
+    \textbf{Unlimited multi-month \& yearly history} + all-time carryover &
+    High sunk-cost value once users build 1+ month of real shift history. \\
+    \addlinespace[2pt]
+    Cloud Sync \& Devices &
+    Local offline storage on 1 device (with optional trial) &
+    \textbf{Unlimited devices} (iPhone, Android, laptop) + Railway Postgres backup &
+    Eliminates fear of losing months of income records if a phone is lost. \\
+    \addlinespace[2pt]
+    Net Profit \& Tax Tools &
+    Gross income tracking + basic source tags &
+    \textbf{Gas/fees/mileage deductions}, true net profit, 20\% tax set-aside, CSV/PDF export &
+    Directly saves gig drivers \& freelancers hours and money at tax time. \\
+    \bottomrule
+  \end{tabularx}
+\end{minipage}
+\end{center}
+
+\vspace{12pt}
+
+% --- BOTTOM HALF: 30-DAY EXECUTION TIMELINE ---
+\begin{center}
+\begin{minipage}{\textwidth}
+  {\normalsize\bfseries\textcolor{m2dNavy}{30-Day Rollout Plan (Validate Retention First $\longrightarrow$ Ship Pro Hooks $\longrightarrow$ Turn On Billing)}}\\[6pt]
+\end{minipage}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  phase/.style={
+    rectangle,
+    rounded corners=9pt,
+    line width=1pt,
+    align=left,
+    inner sep=9pt,
+    text width=5.3cm,
+    minimum height=3.45cm,
+    blur shadow={shadow blur steps=4, shadow xshift=0.6pt, shadow yshift=-1pt, shadow opacity=12}
+  },
+  stepArr/.style={->, line width=1.3pt, draw=m2dNavy}
+]
+
+\node[phase, fill=m2dAquaBg, draw=m2dTeal] (W1) at (0,0) {\raggedright
+  {\small\bfseries\textcolor{m2dTeal}{Weeks 1--2: Validate Retention}}\\[3pt]
+  \scriptsize
+  $\bullet$ Launch free to \textbf{50--100 real earners} via Reddit, FB driver groups \& TikTok\\
+  $\bullet$ Track one North Star metric in Postgres:\\
+  \quad \textbf{\% of users logging on 5+ distinct days}\\
+  $\bullet$ Collect top 3 feature requests directly from active users
+};
+
+\node[phase, fill=m2dLavenderBg, draw=m2dBlue] (W2) at (6.45,0) {\raggedright
+  {\small\bfseries\textcolor{m2dBlue}{Week 3: Ship High-Value Hooks}}\\[3pt]
+  \scriptsize
+  $\bullet$ Add \textbf{Shareable Win Card} (PNG/image share with \texttt{more2day.com} footer)\\
+  $\bullet$ Add \textbf{Quick Gas / Expense Mode} so drivers see true take-home profit vs. daily minimum\\
+  $\bullet$ Add lightweight \textbf{Founding Member} banner inside Settings
+};
+
+\node[phase, fill=m2dSageBg, draw=m2dGreen] (W3) at (12.9,0) {\raggedright
+  {\small\bfseries\textcolor{m2dGreen}{Week 4: Launch Stripe Billing}}\\[3pt]
+  \scriptsize
+  $\bullet$ Add \texttt{plan} \& \texttt{stripe\_customer\_id} columns to Postgres \texttt{users} table\\
+  $\bullet$ Wire \textbf{Stripe Checkout + Webhook} (\texttt{/api/billing/*})\\
+  $\bullet$ Offer \textbf{7-day free trial} $\rightarrow$ \$4.99/mo or \$39/yr (\$29/yr launch special)
+};
+
+\node[phase, fill=m2dNavy, draw=m2dNavy, text=white] (W4) at (19.35,0) {\raggedright
+  {\small\bfseries\textcolor{m2dMint}{Month 2+: Scale \& Compound}}\\[3pt]
+  \scriptsize
+  $\bullet$ Enable PWA Web Push evening reminders (8 PM streak guard)\\
+  $\bullet$ Add \textbf{20\% Tax Set-Aside} + quarterly export PDF\\
+  $\bullet$ Launch referral perk: \textit{``Invite 2 friends $\rightarrow$ 1 free month of Pro''}\\
+  $\bullet$ Target: 200 Pro users $\approx$ \textbf{\$1,000 MRR}
+};
+
+\draw[stepArr] (W1.east) -- (W2.west);
+\draw[stepArr] (W2.east) -- (W3.west);
+\draw[stepArr] (W3.east) -- (W4.west);
+
+\end{tikzpicture}%
+}
+\end{center}
+
+\end{document}
