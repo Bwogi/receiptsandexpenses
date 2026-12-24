@@ -76,7 +76,7 @@ function renderWinCardToCanvas(
   ctx.strokeStyle = '#262E43';
   ctx.stroke();
 
-  // Brand Row (Official Receiptzy Rising Bars + Mint $ Coin Logo)
+  // Brand Row (Official more2day Rising Bars + Mint $ Coin Logo)
   const logoX = 110;
   const logoY = 112;
   const logoSize = 68;
@@ -111,7 +111,7 @@ function renderWinCardToCanvas(
   ctx.textAlign = 'left';
   ctx.fillStyle = '#F2F5FA';
   ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText('Receiptzy', 194, 146);
+  ctx.fillText('more2day', 194, 146);
 
   // Slogan Pill (top right)
   drawRoundedRect(ctx, 680, 118, 290, 56, 28);
@@ -300,7 +300,7 @@ function renderWinCardToCanvas(
   ctx.textAlign = 'left';
   ctx.fillStyle = '#8CE3CB';
   ctx.font = '800 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText('Receiptzy', 110, H - 118);
+  ctx.fillText('more2day.com', 110, H - 118);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#6E7A94';
@@ -346,7 +346,7 @@ export function ShareWinModal({
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `receiptzy-win-${weekSummary.weekStartKey}.png`;
+    a.download = `more2day-win-${weekSummary.weekStartKey}.png`;
     a.click();
     setCopied(true);
     onNotify('Win card saved as PNG');
@@ -358,25 +358,25 @@ export function ShareWinModal({
     if (!canvas) return;
 
     const shareText = hideAmounts
-      ? `Winning my week on Receiptzy: ${weekSummary.daysHit}/${weekSummary.workdaysTotal} days won${
+      ? `Winning my week on more2day: ${weekSummary.daysHit}/${weekSummary.workdaysTotal} days won${
           workdayStreak > 0 ? ` · ${workdayStreak}-day streak` : ''
-        }!`
-      : `Weekly progress on Receiptzy: ${formatCurrency(weekSummary.totalEarned, settings.currencySymbol)} / ${formatCurrency(
+        }! Track your daily floor at https://more2day.com`
+      : `Weekly progress on more2day: ${formatCurrency(weekSummary.totalEarned, settings.currencySymbol)} / ${formatCurrency(
           weekSummary.weeklyTarget,
           settings.currencySymbol
-        )} (${weekSummary.daysHit}/${weekSummary.workdaysTotal} days won)!`;
+        )} (${weekSummary.daysHit}/${weekSummary.workdaysTotal} days won)! https://more2day.com`;
 
     try {
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob((b) => resolve(b), 'image/png')
       );
       if (blob && typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-        const file = new File([blob], `receiptzy-${weekSummary.weekStartKey}.png`, {
+        const file = new File([blob], `more2day-${weekSummary.weekStartKey}.png`, {
           type: 'image/png',
         });
         if (navigator.canShare?.({ files: [file] })) {
           await navigator.share({
-            title: 'My Receiptzy Win Card',
+            title: 'My more2day Win Card',
             text: shareText,
             files: [file],
           });
@@ -384,9 +384,9 @@ export function ShareWinModal({
           return;
         }
         await navigator.share({
-          title: 'My Receiptzy Win Card',
+          title: 'My more2day Win Card',
           text: shareText,
-          url: window.location.origin,
+          url: 'https://more2day.com',
         });
         onNotify('Shared progress');
         return;

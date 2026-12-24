@@ -231,6 +231,17 @@ function extractJsonObject(rawOutput: string): Record<string, unknown> | null {
   return null;
 }
 
+class VisionProviderError extends Error {
+  status: number;
+  code: string;
+
+  constructor(message: string, status: number, code: string) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
 async function callClaudeVision(params: {
   apiKey: string;
   model: string;
@@ -275,7 +286,26 @@ async function callClaudeVision(params: {
 
   if (!response.ok) {
     const errText = await response.text().catch(() => '');
-    throw new Error(`Claude Vision API error (${response.status}): ${errText.slice(0, 300)}`);
+    console.error('[api/receipts/scan] Claude Vision API error:', response.status, errText.slice(0, 300));
+    if (response.status === 401 || response.status === 403) {
+      throw new VisionProviderError(
+        'Anthropic rejected ANTHROPIC_API_KEY. Make sure you pasted the full secret key (starts with sk-ant-...), not the key ID.',
+        502,
+        'AI_AUTH_ERROR'
+      );
+    }
+    if (response.status === 400 && /credit|billing|balance/i.test(errText)) {
+      throw new VisionProviderError(
+        'Your Anthropic API account needs active API credits to scan receipts.',
+        502,
+        'AI_BILLING_ERROR'
+      );
+    }
+    throw new VisionProviderError(
+      'Could not read that receipt with Claude Vision right now. Please retry or use manual entry.',
+      502,
+      'AI_UPSTREAM_ERROR'
+    );
   }
 
   const payload = (await response.json()) as {
@@ -597,6 +627,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
 
     sendJson(res, 200, { receipt, provider: selected.provider, model: result.model });
   } catch (err) {
+    if (err instanceof VisionProviderError) {
+      sendJson(res, err.status, { code: err.code, error: err.message });
+      return;
+    }
     console.error('[api/receipts/scan] Error:', err);
     sendJson(res, 502, {
       error: 'Could not read that receipt right now. Please retry or use manual entry.',

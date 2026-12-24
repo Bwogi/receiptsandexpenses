@@ -111,7 +111,7 @@ export function SetupWizard({
           <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1D2437] dark:ring-1 dark:ring-white/10">
             <BrandLogo className="h-6 w-6" />
           </div>
-          <span className="truncate font-extrabold text-[#161B2E] dark:text-[#F2F5FA]">Receiptzy</span>
+          <span className="truncate font-extrabold text-[#161B2E] dark:text-[#F2F5FA]">more2day</span>
         </button>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">

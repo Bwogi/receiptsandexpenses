@@ -451,7 +451,7 @@ export function App() {
             onClick={handleOpenLanding}
             className="font-semibold hover:text-[#161B2E] hover:underline dark:hover:text-[#F2F5FA]"
           >
-            Receiptzy
+            more2day
           </button>{' '}
           · Property of Odelabs LLC
         </footer>
@@ -509,8 +509,8 @@ export function App() {
           <button
             type="button"
             onClick={handleOpenLanding}
-            title="Receiptzy — Overview"
-            aria-label="Receiptzy overview"
+            title="more2day — Overview"
+            aria-label="more2day overview"
             className="flex h-[54px] w-[54px] items-center justify-center overflow-hidden rounded-full bg-[#1D2437] shadow-md transition hover:scale-[1.03] dark:ring-1 dark:ring-white/10"
           >
             <BrandLogo className="h-[46px] w-[46px]" />
@@ -619,7 +619,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleOpenLanding}
-                aria-label="Receiptzy overview"
+                aria-label="more2day overview"
                 className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1D2437] md:hidden dark:ring-1 dark:ring-white/10"
               >
                 <BrandLogo className="h-7 w-7" />
@@ -934,7 +934,7 @@ export function App() {
           </main>
 
           <footer className="no-print mt-8 pb-2 text-center text-xs text-[#7B879E] dark:text-[#6E7A94]">
-            Receiptzy ·{' '}
+            more2day ·{' '}
             <button
               type="button"
               onClick={handleOpenGuide}

@@ -1,6 +1,6 @@
 {
-  "name": "Receiptzy",
-  "short_name": "Receiptzy",
+  "name": "more2day",
+  "short_name": "more2day",
   "description": "Smart receipts, expenses, and daily income tracker — capture what actually matters on every receipt and see your true net take-home.",
   "start_url": "/",
   "display": "standalone",

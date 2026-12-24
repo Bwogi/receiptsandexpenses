@@ -9,13 +9,10 @@ import {
   Copy,
   ExternalLink,
   LayoutGrid,
-  MapPin,
   Moon,
   Package,
-  PenTool,
   Receipt,
   Scale,
-  Search,
   Settings,
   ShieldCheck,
   ShoppingBag,
@@ -110,7 +107,7 @@ const SAMPLE_RECEIPTS: Record<
     ],
   },
   retail: {
-    tabLabel: 'Store / Electronics',
+    tabLabel: 'Electronics',
     merchant: 'Best Buy — University Town Center',
     dateLabel: 'Dec 23 · 01:15 PM',
     total: 249.0,
@@ -200,7 +197,7 @@ export function LandingPage({
   onOpenGuide,
 }: LandingPageProps) {
   const [selectedDaily, setSelectedDaily] = useState<number>(initialDailyMinimum || 300);
-  const [previewMode, setPreviewMode] = useState<'receipts' | 'income'>('receipts');
+  const [previewMode, setPreviewMode] = useState<'income' | 'receipts'>('income');
   const [sampleReceiptKey, setSampleReceiptKey] = useState<SampleReceiptKey>('usps');
 
   useEffect(() => {
@@ -216,9 +213,11 @@ export function LandingPage({
   const sampleSurplus = Math.round(selectedDaily * 0.35);
   const sampleNet = sampleSurplus - sampleMissed;
 
+  // Realistic multi-source day breakdown (e.g. $150 day job + $100 Uber/delivery + $50 side/tips = $300)
   const dayJobShare = Math.round((selectedDaily * 0.5) / 5) * 5;
   const deliveryShare = Math.round((selectedDaily * 0.33) / 5) * 5;
   const otherShare = selectedDaily - dayJobShare - deliveryShare;
+  const balanceAfterJob = selectedDaily - dayJobShare;
 
   const activeReceipt = SAMPLE_RECEIPTS[sampleReceiptKey];
 
@@ -237,7 +236,7 @@ export function LandingPage({
             <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1D2437] dark:ring-1 dark:ring-white/10">
               <BrandLogo className="h-7 w-7" />
             </div>
-            <span className="truncate text-sm font-extrabold tracking-tight">Receiptzy</span>
+            <span className="truncate text-sm font-extrabold tracking-tight">more2day</span>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -276,81 +275,67 @@ export function LandingPage({
         </div>
       </header>
 
-      {/* Centered Editorial Hero + Interactive Showcase */}
-      <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-5 py-6 sm:px-8 sm:py-8">
-        {/* Centered Copy */}
+      {/* Centered Editorial Hero (Making More Money Primary!) */}
+      <main className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 py-5 sm:px-8 sm:py-6">
         <div className="mx-auto max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#B4E4E5]/80 bg-white/85 px-3.5 py-1 text-xs font-semibold text-[#155E63] shadow-xs backdrop-blur-sm dark:border-[#274B52] dark:bg-[#193338]/85 dark:text-[#8CE3CB]">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-[#8CE3CB]" />
-            <span>Daily income · Smart receipts &amp; expenses</span>
+            <span>Built for you · Win every day</span>
           </div>
 
           <h1 className="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-            Hit{' '}
+            Wouldn’t it be nice to make{' '}
             <span className="bg-gradient-to-r from-[#1B7A7E] to-[#3156A8] bg-clip-text text-transparent tabular-nums dark:from-[#8CE3CB] dark:to-[#93B4FF]">
-              {formatCurrency(monthlyGoal, currency)}/mo
+              {formatCurrency(monthlyGoal, currency)}
             </span>{' '}
-            &amp; keep every receipt detail that matters.
+            this month?
           </h1>
 
           <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#54607A] sm:text-base dark:text-[#98A4BC]">
-            Track your{' '}
+            That’s{' '}
             <strong className="font-semibold text-[#161B2E] tabular-nums dark:text-[#F2F5FA]">
               {formatCurrency(selectedDaily, currency)}/day
+            </strong>
+            , 6 days a week ({formatCurrency(weeklyGoal, currency)}/wk) — like{' '}
+            <strong className="font-semibold text-[#161B2E] tabular-nums dark:text-[#F2F5FA]">
+              {formatCurrency(dayJobShare, currency)} from your day job
             </strong>{' '}
-            income goal across jobs &amp; gigs, and snap any receipt to capture what&apos;s unique
-            to it — tracking numbers, delivery &amp; return countdowns, warranties, handwritten
-            notes, and true net take-home.
+            and making up the remaining{' '}
+            <strong className="font-semibold text-[#161B2E] tabular-nums dark:text-[#F2F5FA]">
+              {formatCurrency(balanceAfterJob, currency)}
+            </strong>{' '}
+            through Uber, Lyft, delivery, or side gigs.{' '}
+            <strong className="font-semibold text-[#161B2E] dark:text-[#F2F5FA]">more2day</strong>{' '}
+            tracks it all — and every missed balance until you hit your goal.
           </p>
 
-          {/* Dual Action Pills */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          {/* Primary Action Pill */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => onLaunchApp(selectedDaily)}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E2438] px-6 text-sm font-semibold text-white shadow-md transition hover:scale-[1.01] hover:bg-[#2B334E] active:scale-[0.99] dark:bg-[#8CE3CB] dark:text-[#141926] dark:hover:bg-[#76D8BD]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1E2438] px-7 text-sm font-semibold text-white shadow-md transition hover:scale-[1.01] hover:bg-[#2B334E] active:scale-[0.99] dark:bg-[#8CE3CB] dark:text-[#141926] dark:hover:bg-[#76D8BD]"
             >
               <span>
                 {hasExistingData
                   ? 'Open My Tracker'
-                  : `Start ${formatCurrency(selectedDaily, currency)}/day plan`}
+                  : `Start my ${formatCurrency(selectedDaily, currency)}/day plan`}
               </span>
               <ArrowRight className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => (onLaunchReceipts ? onLaunchReceipts() : onLaunchApp(selectedDaily))}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#1B7A7E]/35 bg-white/90 px-5 text-sm font-semibold text-[#155E63] shadow-xs transition hover:bg-[#E9F8F8] dark:border-[#274B52] dark:bg-[#193338]/85 dark:text-[#8CE3CB] dark:hover:bg-[#214249]"
-            >
-              <Camera className="h-4 w-4" />
-              <span>Scan a receipt</span>
             </button>
           </div>
         </div>
 
-        {/* Sleek Interactive App Showcase (Toggle between Smart Receipts & Daily Income!) */}
-        <div className="mt-7 w-full sm:mt-8">
+        {/* Sleek Live App Preview Frame (Daily Income Primary, Smart Receipts Secondary Tab) */}
+        <div className="mt-6 w-full sm:mt-7">
           <div className="surface-card rounded-[28px] border border-slate-200/80 bg-white/95 p-3.5 shadow-xl backdrop-blur-sm sm:p-5 dark:border-[#262E43] dark:bg-[#171C2B]/95">
-            {/* Showcase Top Toolbar */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 pb-3.5 dark:border-[#242B40]">
+            {/* Interactive Toolbar inside Showcase */}
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 dark:border-[#242B40]">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                 <div className="ml-1.5 inline-flex rounded-full bg-[#F3F5F8] p-0.5 dark:bg-[#121725]">
-                  <button
-                    type="button"
-                    onClick={() => setPreviewMode('receipts')}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                      previewMode === 'receipts'
-                        ? 'bg-[#1E2438] text-white dark:bg-[#8CE3CB] dark:text-[#141926]'
-                        : 'text-[#54607A] hover:text-[#161B2E] dark:text-[#8E9AB2] dark:hover:text-white'
-                    }`}
-                  >
-                    <Receipt className="h-3 w-3" />
-                    Smart Receipts
-                  </button>
                   <button
                     type="button"
                     onClick={() => setPreviewMode('income')}
@@ -363,10 +348,42 @@ export function LandingPage({
                     <LayoutGrid className="h-3 w-3" />
                     Daily Income
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewMode('receipts')}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                      previewMode === 'receipts'
+                        ? 'bg-[#1E2438] text-white dark:bg-[#8CE3CB] dark:text-[#141926]'
+                        : 'text-[#54607A] hover:text-[#161B2E] dark:text-[#8E9AB2] dark:hover:text-white'
+                    }`}
+                  >
+                    <Receipt className="h-3 w-3" />
+                    Receipts &amp; Expenses
+                  </button>
                 </div>
               </div>
 
-              {previewMode === 'receipts' ? (
+              {previewMode === 'income' ? (
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="mr-1 hidden text-[11px] font-medium text-[#7B879E] md:inline dark:text-[#7E8BA3]">
+                    Daily floor:
+                  </span>
+                  {DAILY_OPTIONS.map((amt) => (
+                    <button
+                      key={amt}
+                      type="button"
+                      onClick={() => setSelectedDaily(amt)}
+                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums transition ${
+                        selectedDaily === amt
+                          ? 'bg-[#1E2438] text-white dark:bg-[#8CE3CB] dark:text-[#141926]'
+                          : 'bg-[#F3F5F8] text-[#4C5870] hover:bg-[#E7EBF2] dark:bg-[#1F2537] dark:text-[#A0ADC6] dark:hover:bg-[#29324A]'
+                      }`}
+                    >
+                      {formatCurrency(amt, currency)}
+                    </button>
+                  ))}
+                </div>
+              ) : (
                 <div className="flex flex-wrap gap-1">
                   {(
                     [
@@ -387,23 +404,6 @@ export function LandingPage({
                     >
                       <Icon className="h-3 w-3" />
                       {label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex flex-wrap gap-1">
-                  {DAILY_OPTIONS.map((amt) => (
-                    <button
-                      key={amt}
-                      type="button"
-                      onClick={() => setSelectedDaily(amt)}
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums transition ${
-                        selectedDaily === amt
-                          ? 'bg-[#1E2438] text-white dark:bg-[#8CE3CB] dark:text-[#141926]'
-                          : 'bg-[#F3F5F8] text-[#4C5870] hover:bg-[#E7EBF2] dark:bg-[#1F2537] dark:text-[#A0ADC6] dark:hover:bg-[#29324A]'
-                      }`}
-                    >
-                      {formatCurrency(amt, currency)}
                     </button>
                   ))}
                 </div>
@@ -446,90 +446,7 @@ export function LandingPage({
               </div>
 
               {/* Preview Body */}
-              {previewMode === 'receipts' ? (
-                <div className="min-w-0 flex-1 space-y-3">
-                  {/* Captured Receipt Header Card */}
-                  <div className="rounded-2xl border border-slate-200/80 bg-[#F8F9FC] p-3.5 sm:p-4 dark:border-[#262E43] dark:bg-[#121725]">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F8F8] px-2.5 py-0.5 text-[10px] font-bold text-[#155E63] dark:bg-[#193338] dark:text-[#8CE3CB]">
-                            <Sparkles className="h-2.5 w-2.5" />
-                            {activeReceipt.tabLabel}
-                          </span>
-                          <span className="text-[11px] font-medium text-[#64708A] dark:text-[#8E9AB2]">
-                            {activeReceipt.dateLabel}
-                          </span>
-                          <span className="rounded-full bg-[#DFEEC7] px-2 py-0.5 text-[10px] font-bold text-[#2D5B1E] dark:bg-[#243222] dark:text-[#B6E394]">
-                            {activeReceipt.badge}
-                          </span>
-                        </div>
-                        <h2 className="mt-1.5 text-base font-extrabold text-[#161B2E] sm:text-lg dark:text-[#F2F5FA]">
-                          {activeReceipt.merchant}
-                        </h2>
-                        <p className="mt-0.5 text-xs text-[#54607A] dark:text-[#98A4BC]">
-                          {activeReceipt.summary}
-                        </p>
-                      </div>
-
-                      <div className="text-right">
-                        <span className="block text-xl font-extrabold text-[#161B2E] tabular-nums dark:text-[#F2F5FA]">
-                          {formatCurrency(activeReceipt.total, currency)}
-                        </span>
-                        <span className="text-[10px] font-medium text-[#7B879E] dark:text-[#7E8BA3]">
-                          {activeReceipt.category}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Adaptive Per-Receipt Details Grid */}
-                    <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {activeReceipt.highlights.map((hl) => (
-                        <div
-                          key={hl.label}
-                          className={`flex flex-col justify-between gap-1.5 rounded-xl border px-3 py-2.5 ${HIGHLIGHT_TONE_CLASSES[hl.tone]}`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
-                              {hl.label}
-                            </span>
-                            {hl.pill && (
-                              <span className="rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-bold text-white dark:bg-amber-400 dark:text-[#141926]">
-                                {hl.pill}
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="truncate text-xs font-bold">{hl.value}</span>
-                            {hl.action && (
-                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-semibold text-[#161B2E] dark:bg-[#141926]/80 dark:text-[#F2F5FA]">
-                                {hl.action === 'Copy' ? (
-                                  <Copy className="h-2.5 w-2.5" />
-                                ) : (
-                                  <ExternalLink className="h-2.5 w-2.5" />
-                                )}
-                                {hl.action}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Mini Profit Impact Strip */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#EBF5DB]/70 px-3.5 py-2.5 text-[11px] dark:border dark:border-[#364B33] dark:bg-[#243222]/80">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#2D5B1E] dark:text-[#B6E394]">
-                      <Scale className="h-3.5 w-3.5 shrink-0" />
-                      Automatically paired with your Weekly &amp; Monthly income reports
-                    </span>
-                    <span className="font-bold text-[#11684E] tabular-nums dark:text-[#8CE3CB]">
-                      Earned {formatCurrency(sampleEarned, currency)} − Spent{' '}
-                      {formatCurrency(activeReceipt.total, currency)} = True Net Take-Home
-                    </span>
-                  </div>
-                </div>
-              ) : (
+              {previewMode === 'income' ? (
                 <div className="min-w-0 flex-1 space-y-3">
                   {/* 4 Pastel Tiles */}
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
@@ -656,71 +573,149 @@ export function LandingPage({
                     </div>
                   </div>
                 </div>
+              ) : (
+                <div className="min-w-0 flex-1 space-y-3">
+                  {/* Secondary Receipts Preview */}
+                  <div className="rounded-2xl border border-slate-200/80 bg-[#F8F9FC] p-3.5 sm:p-4 dark:border-[#262E43] dark:bg-[#121725]">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F8F8] px-2.5 py-0.5 text-[10px] font-bold text-[#155E63] dark:bg-[#193338] dark:text-[#8CE3CB]">
+                            <Sparkles className="h-2.5 w-2.5" />
+                            {activeReceipt.tabLabel}
+                          </span>
+                          <span className="text-[11px] font-medium text-[#64708A] dark:text-[#8E9AB2]">
+                            {activeReceipt.dateLabel}
+                          </span>
+                          <span className="rounded-full bg-[#DFEEC7] px-2 py-0.5 text-[10px] font-bold text-[#2D5B1E] dark:bg-[#243222] dark:text-[#B6E394]">
+                            {activeReceipt.badge}
+                          </span>
+                        </div>
+                        <h2 className="mt-1.5 text-base font-extrabold text-[#161B2E] sm:text-lg dark:text-[#F2F5FA]">
+                          {activeReceipt.merchant}
+                        </h2>
+                        <p className="mt-0.5 text-xs text-[#54607A] dark:text-[#98A4BC]">
+                          {activeReceipt.summary}
+                        </p>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="block text-xl font-extrabold text-[#161B2E] tabular-nums dark:text-[#F2F5FA]">
+                          {formatCurrency(activeReceipt.total, currency)}
+                        </span>
+                        <span className="text-[10px] font-medium text-[#7B879E] dark:text-[#7E8BA3]">
+                          {activeReceipt.category}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {activeReceipt.highlights.map((hl) => (
+                        <div
+                          key={hl.label}
+                          className={`flex flex-col justify-between gap-1.5 rounded-xl border px-3 py-2.5 ${HIGHLIGHT_TONE_CLASSES[hl.tone]}`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider opacity-80">
+                              {hl.label}
+                            </span>
+                            {hl.pill && (
+                              <span className="rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-bold text-white dark:bg-amber-400 dark:text-[#141926]">
+                                {hl.pill}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate text-xs font-bold">{hl.value}</span>
+                            {hl.action && (
+                              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-semibold text-[#161B2E] dark:bg-[#141926]/80 dark:text-[#F2F5FA]">
+                                {hl.action === 'Copy' ? (
+                                  <Copy className="h-2.5 w-2.5" />
+                                ) : (
+                                  <ExternalLink className="h-2.5 w-2.5" />
+                                )}
+                                {hl.action}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#EBF5DB]/70 px-3.5 py-2.5 text-[11px] dark:border dark:border-[#364B33] dark:bg-[#243222]/80">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#2D5B1E] dark:text-[#B6E394]">
+                      <Scale className="h-3.5 w-3.5 shrink-0" />
+                      Paired with your Weekly &amp; Monthly reports
+                    </span>
+                    <span className="font-bold text-[#11684E] tabular-nums dark:text-[#8CE3CB]">
+                      Earned {formatCurrency(sampleEarned, currency)} − Spent{' '}
+                      {formatCurrency(activeReceipt.total, currency)} = True Net Take-Home
+                    </span>
+                  </div>
+                </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* 3 Crisp Everyday-Value Cards */}
-        <section className="mt-6 grid w-full grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-3 sm:gap-4">
-          <div className="surface-card rounded-[22px] border border-slate-200/80 bg-white/90 p-4 dark:border-[#262E43] dark:bg-[#171C2B]/90">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9F8F8] text-[#155E63] dark:bg-[#193338] dark:text-[#8CE3CB]">
-              <Sparkles className="h-4 w-4" />
+        {/* Secondary Companion Strip: Smart Receipts & Expenses */}
+        <section className="mt-5 w-full">
+          <div className="surface-card flex flex-col justify-between gap-3.5 rounded-[22px] border border-slate-200/80 bg-white/85 px-4 py-3.5 backdrop-blur-xs sm:flex-row sm:items-center sm:px-5 sm:py-4 dark:border-[#262E43] dark:bg-[#171C2B]/85">
+            <div className="flex items-start gap-3">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E9F8F8] text-[#155E63] dark:bg-[#193338] dark:text-[#8CE3CB]">
+                <Receipt className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-bold text-[#161B2E] dark:text-[#F2F5FA]">
+                    Plus: Smart Receipts &amp; Expenses built right in
+                  </h2>
+                  <span className="rounded-full bg-[#F3F5F8] px-2 py-0.5 text-[10px] font-semibold text-[#54607A] dark:bg-[#1F2537] dark:text-[#98A4BC]">
+                    Optional companion
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#64708A] dark:text-[#8E9AB2]">
+                  Snap any receipt — USPS shipping, gas, supplies, or store purchases — and save
+                  the unique details that matter (tracking #s, delivery &amp; return countdowns,
+                  warranties, tax-deductibles) to see your true net take-home.
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] font-medium text-[#54607A] dark:text-[#98A4BC]">
+                  <span className="inline-flex items-center gap-1">
+                    <Package className="h-3 w-3 text-[#155E63] dark:text-[#8CE3CB]" /> Tracking #s
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <CalendarClock className="h-3 w-3 text-[#8A5300] dark:text-[#F7CE76]" /> Delivery &amp; return dates
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="h-3 w-3 text-[#2D5B1E] dark:text-[#B6E394]" /> Insurance &amp; warranties
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Scale className="h-3 w-3 text-[#3156A8] dark:text-[#93B4FF]" /> Net take-home
+                  </span>
+                </div>
+              </div>
             </div>
-            <h3 className="mt-3 text-sm font-bold text-[#161B2E] dark:text-[#F2F5FA]">
-              Each receipt is different
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#64708A] dark:text-[#8E9AB2]">
-              Shipping slips save tracking #s, delivery dates &amp; insurance; store receipts save
-              return deadlines &amp; warranties — even handwritten checkmarks.
-            </p>
-          </div>
 
-          <div className="surface-card rounded-[22px] border border-slate-200/80 bg-white/90 p-4 dark:border-[#262E43] dark:bg-[#171C2B]/90">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF3D9] text-[#8A5300] dark:bg-[#3A3122] dark:text-[#F7CE76]">
-              <Search className="h-4 w-4" />
+            <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
+              <button
+                type="button"
+                onClick={() => (onLaunchReceipts ? onLaunchReceipts() : onLaunchApp(selectedDaily))}
+                className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#1B7A7E]/35 bg-[#E9F8F8]/80 px-3.5 text-xs font-semibold text-[#155E63] transition hover:bg-[#D8F2F2] dark:border-[#274B52] dark:bg-[#193338] dark:text-[#8CE3CB] dark:hover:bg-[#214249]"
+              >
+                <Camera className="h-3.5 w-3.5" />
+                <span>Scan a receipt</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode(previewMode === 'receipts' ? 'income' : 'receipts')}
+                className="text-[11px] font-semibold text-[#54607A] underline-offset-2 hover:text-[#161B2E] hover:underline dark:text-[#98A4BC] dark:hover:text-[#F2F5FA]"
+              >
+                {previewMode === 'receipts' ? '← Back to income preview' : 'Preview a smart receipt'}
+              </button>
             </div>
-            <h3 className="mt-3 text-sm font-bold text-[#161B2E] dark:text-[#F2F5FA]">
-              Find any detail in a second
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#64708A] dark:text-[#8E9AB2]">
-              Search by tracking number, city, item, policy, or note. Upcoming delivery and return
-              deadlines surface automatically with countdown badges.
-            </p>
-          </div>
-
-          <div className="surface-card rounded-[22px] border border-slate-200/80 bg-white/90 p-4 dark:border-[#262E43] dark:bg-[#171C2B]/90">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBF5DB] text-[#2D5B1E] dark:bg-[#243222] dark:text-[#B6E394]">
-              <Scale className="h-4 w-4" />
-            </div>
-            <h3 className="mt-3 text-sm font-bold text-[#161B2E] dark:text-[#F2F5FA]">
-              Know your true take-home
-            </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#64708A] dark:text-[#8E9AB2]">
-              Built right on top of your daily minimum &amp; unmade balance tracker — see income,
-              expenses, tax-deductibles, and net take-home together.
-            </p>
           </div>
         </section>
-
-        {/* Quiet icon strip of real details captured */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#64708A] dark:text-[#8E9AB2]">
-          <span className="inline-flex items-center gap-1">
-            <Package className="h-3.5 w-3.5 text-[#155E63] dark:text-[#8CE3CB]" /> Tracking #s
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <CalendarClock className="h-3.5 w-3.5 text-[#8A5300] dark:text-[#F7CE76]" /> Delivery &amp; return dates
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#2D5B1E] dark:text-[#B6E394]" /> Insurance &amp; warranties
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="h-3.5 w-3.5 text-[#3156A8] dark:text-[#93B4FF]" /> Destinations
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <PenTool className="h-3.5 w-3.5 text-[#6B21A8] dark:text-[#D8B4FE]" /> Handwritten marks
-          </span>
-        </div>
       </main>
 
       {/* Subtle 1-line Footer */}

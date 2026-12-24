@@ -113,7 +113,7 @@ export function AuthModal({
                 id="auth-modal-title"
                 className="text-lg font-extrabold tracking-tight text-[#161B2E] dark:text-[#F2F5FA]"
               >
-                {mode === 'login' ? 'Sign in to Receiptzy' : 'Create your account'}
+                {mode === 'login' ? 'Sign in to more2day' : 'Create your account'}
               </h2>
               <p className="text-xs text-[#64708A] dark:text-[#8E9AB2]">
                 Sync your daily goals across phone &amp; desktop

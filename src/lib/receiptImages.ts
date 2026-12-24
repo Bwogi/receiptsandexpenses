@@ -4,7 +4,7 @@
  * while letting the user view & zoom crisp receipt images offline anytime.
  */
 
-const DB_NAME = 'receiptzy_receipt_images';
+const DB_NAME = 'more2day_receipt_images';
 const DB_VERSION = 1;
 const STORE_NAME = 'images';
 

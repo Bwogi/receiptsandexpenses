@@ -1,4 +1,4 @@
-const CACHE_NAME = 'receiptzy-v1';
+const CACHE_NAME = 'more2day-v7';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
   '/theme-init.js',

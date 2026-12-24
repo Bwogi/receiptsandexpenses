@@ -11,8 +11,8 @@ import type {
 import { createInitialAppData, DEFAULT_SETTINGS, normalizeRestDays, roundMoney } from './calculator';
 import { getSafeActionUrl } from './receipts';
 
-const STORAGE_KEY = 'receiptzy:data:v1';
-const LEGACY_MORE2DAY_KEY = 'more2day:data:v1';
+const STORAGE_KEY = 'more2day:data:v1';
+const LEGACY_RECEIPTZY_KEY = 'receiptzy:data:v1';
 const LEGACY_STORAGE_KEY = 'income-stabilizer:data:v1';
 
 const VALID_RECEIPT_TYPES = new Set<ReceiptType>([
@@ -200,7 +200,7 @@ export function loadAppData(): AppData {
   try {
     const raw =
       localStorage.getItem(STORAGE_KEY) ??
-      localStorage.getItem(LEGACY_MORE2DAY_KEY) ??
+      localStorage.getItem(LEGACY_RECEIPTZY_KEY) ??
       localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return createInitialAppData();
     const parsed = JSON.parse(raw) as Partial<AppData>;

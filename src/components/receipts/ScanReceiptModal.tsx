@@ -264,6 +264,11 @@ export function ScanReceiptModal({
         setScanNotice(
           'Photo attached! To auto-read photos with Claude Vision, add ANTHROPIC_API_KEY in your environment variables (GEMINI_API_KEY is also supported as a fallback). Meanwhile, enter the key details below or paste receipt text.'
         );
+      } else if (
+        err instanceof ApiError &&
+        (err.code === 'AI_AUTH_ERROR' || err.code === 'AI_BILLING_ERROR')
+      ) {
+        setScanNotice(`Photo attached, but Claude Vision failed: ${err.message}`);
       } else {
         setScanNotice(
           'Photo attached! Auto-reading wasn’t available right now (offline or local dev). Enter the total & key details below — your photo will still be saved with this receipt.'

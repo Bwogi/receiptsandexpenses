@@ -28,7 +28,7 @@ function addIncome(data: AppData, date: string, amount: number, note = 'Test'): 
   };
 }
 
-describe('Receiptzy calculator', () => {
+describe('more2day calculator', () => {
   it('computes $300/day x 6 workdays = $1,800 weekly target with Sunday default rest day', () => {
     const data = createInitialAppData();
     // Week starting Monday 2026-12-07 through Sunday 2026-12-13

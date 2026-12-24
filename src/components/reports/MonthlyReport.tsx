@@ -75,7 +75,7 @@ export function MonthlyReport({
   function handleExportCsv() {
     const csv = buildMonthReportCsv(monthSummary);
     triggerDownload(
-      `receiptzy-month-${monthSummary.monthKey}.csv`,
+      `more2day-month-${monthSummary.monthKey}.csv`,
       csv,
       'text/csv;charset=utf-8'
     );

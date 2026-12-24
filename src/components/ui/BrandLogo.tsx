@@ -5,7 +5,7 @@ interface BrandLogoProps {
 }
 
 /**
- * Official Receiptzy mark: 3 ascending aqua-to-mint stadium bars crowned by a mint '$' coin.
+ * Official more2day mark: 3 ascending aqua-to-mint stadium bars crowned by a mint '$' coin.
  * Uses viewBox="32 32 448 448" when transparent so the mark fills circular/rounded badges generously.
  */
 export function BrandLogo({ className = 'h-8 w-8', withBackground = false }: BrandLogoProps) {

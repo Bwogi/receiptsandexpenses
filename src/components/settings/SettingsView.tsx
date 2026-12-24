@@ -836,7 +836,7 @@ export function SettingsView({
           <div>
             <h2 className="text-base font-bold">Install as an App (PWA)</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
-              Receiptzy works offline and can be installed directly to your phone or
+              more2day works offline and can be installed directly to your phone or
               desktop:
             </p>
             <ul className="mt-2.5 space-y-1 text-xs text-slate-300">

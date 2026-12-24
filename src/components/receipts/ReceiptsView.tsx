@@ -129,7 +129,7 @@ export function ReceiptsView({
 
   function handleExportCsv() {
     const csv = buildReceiptsCsv(filteredReceipts);
-    triggerDownload(`receiptzy-receipts-${todayKey}.csv`, csv, 'text/csv;charset=utf-8');
+    triggerDownload(`more2day-receipts-${todayKey}.csv`, csv, 'text/csv;charset=utf-8');
     onNotify(`Exported ${filteredReceipts.length} receipt${filteredReceipts.length === 1 ? '' : 's'} to CSV`);
   }
 

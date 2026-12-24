@@ -105,7 +105,7 @@ export function triggerDownload(filename: string, content: string, mimeType: str
 export function exportBackupJson(data: AppData): void {
   const stamp = new Date().toISOString().slice(0, 10);
   triggerDownload(
-    `receiptzy-backup-${stamp}.json`,
+    `more2day-backup-${stamp}.json`,
     JSON.stringify(data, null, 2),
     'application/json;charset=utf-8'
   );
@@ -171,7 +171,7 @@ export function buildWeekTextSummary(
   expensesTotal = 0
 ): string {
   const lines = [
-    `Receiptzy — Weekly Summary (${formatWeekRange(week.weekStartKey)})`,
+    `more2day — Weekly Summary (${formatWeekRange(week.weekStartKey)})`,
     `• Earned: ${formatCurrency(week.totalEarned, currency)} / ${formatCurrency(week.weeklyTarget, currency)} (${week.daysHit}/${week.workdaysTotal} workdays hit)`,
     `• Unmade Daily Balances: ${week.grossShortfall > 0 ? `-${formatCurrency(week.grossShortfall, currency)}` : formatCurrency(0, currency)}`,
     `• Extra Surplus: +${formatCurrency(week.totalSurplus, currency)}`,
@@ -197,7 +197,7 @@ export function buildMonthTextSummary(
   expensesTotal = 0
 ): string {
   const lines = [
-    `Receiptzy — Monthly Summary (${month.label})`,
+    `more2day — Monthly Summary (${month.label})`,
     `• Earned: ${formatCurrency(month.totalEarned, currency)} / ${formatCurrency(month.monthlyTarget, currency)} (${month.hitRate}% hit rate)`,
     `• Unmade Daily Balances: ${month.grossShortfall > 0 ? `-${formatCurrency(month.grossShortfall, currency)}` : formatCurrency(0, currency)} (${month.daysShortfall} missed ${month.daysShortfall === 1 ? 'day' : 'days'})`,
     `• Extra Surplus: +${formatCurrency(month.totalSurplus, currency)}`,

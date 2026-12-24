@@ -1,4 +1,4 @@
-# Receiptzy
+# more2day
 
 A responsive, offline-capable Progressive Web App (PWA) for everyday people to capture **smart receipts & expenses** alongside their **daily income minimum** — saving what actually matters on every receipt and showing true net take-home across weekly and monthly reports.
 

@@ -2,15 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type ThemeMode = 'light' | 'dark';
 
-const THEME_STORAGE_KEY = 'receiptzy:theme';
-const LEGACY_MORE2DAY_THEME_KEY = 'more2day:theme';
+const THEME_STORAGE_KEY = 'more2day:theme';
+const LEGACY_RECEIPTZY_THEME_KEY = 'receiptzy:theme';
 const LEGACY_THEME_STORAGE_KEY = 'income-stabilizer:theme';
 
 function getInitialTheme(): ThemeMode {
   try {
     const saved =
       localStorage.getItem(THEME_STORAGE_KEY) ??
-      localStorage.getItem(LEGACY_MORE2DAY_THEME_KEY) ??
+      localStorage.getItem(LEGACY_RECEIPTZY_THEME_KEY) ??
       localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {

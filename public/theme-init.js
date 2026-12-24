@@ -1,8 +1,8 @@
 (function () {
   try {
     var saved =
-      localStorage.getItem('receiptzy:theme') ||
       localStorage.getItem('more2day:theme') ||
+      localStorage.getItem('receiptzy:theme') ||
       localStorage.getItem('income-stabilizer:theme');
     var isDark =
       saved === 'dark' ||

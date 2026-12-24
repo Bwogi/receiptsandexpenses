@@ -62,7 +62,7 @@ export function GuideView({
             <span>Simple Everyday Guide</span>
           </div>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#161B2E] sm:text-3xl dark:text-[#F2F5FA]">
-            How Receiptzy Helps You Every Day
+            How more2day Helps You Every Day
           </h1>
           <p className="mt-1 text-xs text-[#64708A] sm:text-sm dark:text-[#8E9AB2]">
             No complicated spreadsheets — just one daily number so you always know where you stand
@@ -77,7 +77,7 @@ export function GuideView({
         >
           {standalone ? (
             <>
-              <span>Open Receiptzy</span>
+              <span>Open more2day</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </>
           ) : (
@@ -90,7 +90,7 @@ export function GuideView({
       </div>
 
       <div className={standalone ? 'mt-6 space-y-5 sm:space-y-6' : 'space-y-5 sm:space-y-6'}>
-        {/* 1. A Real Day With Receiptzy */}
+        {/* 1. A Real Day With more2day */}
         <section className="surface-card rounded-[24px] border border-slate-200/70 bg-white p-5 sm:p-6 dark:border-[#262E43] dark:bg-[#171C2B]">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#CCEFEF] text-[#155E63] dark:bg-[#193338] dark:text-[#8CE3CB]">
@@ -98,7 +98,7 @@ export function GuideView({
             </div>
             <div>
               <h2 className="text-base font-bold text-[#161B2E] sm:text-lg dark:text-[#F2F5FA]">
-                A Typical Day Using Receiptzy
+                A Typical Day Using more2day
               </h2>
               <p className="text-xs text-[#64708A] dark:text-[#8E9AB2]">
                 Example based on your {formatCurrency(dailyMinimum, cur)}/day goal (
@@ -113,7 +113,7 @@ export function GuideView({
                 1. Morning — Know your number
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#2C3A4E] dark:text-[#D1DCEB]">
-                Open Receiptzy and see one clear goal:{' '}
+                Open more2day and see one clear goal:{' '}
                 <strong>{formatCurrency(dailyMinimum, cur)} left to win today</strong>. Instead of
                 stressing about making {formatCurrency(monthlyGoal, cur)} this month, you only have
                 to focus on today.
@@ -138,7 +138,7 @@ export function GuideView({
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[#3F3728] dark:text-[#E5DAC2]">
                 Had a slow Monday and only made <strong>{formatCurrency(exMonEarned, cur)}</strong>?
-                No panic. Receiptzy remembers the missing{' '}
+                No panic. more2day remembers the missing{' '}
                 <strong>{formatCurrency(exMonMissed, cur)}</strong> and shows an easy way back:{' '}
                 <em>
                   “Make {formatCurrency(exRecoveryPace, cur)}/day for the rest of the week — or make{' '}
@@ -310,9 +310,16 @@ export function GuideView({
                 <Smartphone className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-base font-bold">Keep Receiptzy One Tap Away</h2>
+                <h2 className="text-base font-bold">Keep more2day One Tap Away</h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                  Open Receiptzy on your phone and add it to your home screen: <strong>iPhone Safari</strong>{' '}
+                  Open{' '}
+                  <a
+                    href="https://more2day.com/"
+                    className="font-semibold text-[#8CE3CB] underline underline-offset-2 hover:opacity-90"
+                  >
+                    https://more2day.com/
+                  </a>{' '}
+                  on your phone and add it to your home screen: <strong>iPhone Safari</strong>{' '}
                   (Share → Add to Home Screen) or <strong>Android Chrome</strong> (Menu → Install
                   app).
                 </p>
@@ -324,7 +331,7 @@ export function GuideView({
               onClick={onBackToApp}
               className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#8CE3CB] px-5 text-xs font-semibold text-[#141926] transition hover:bg-[#76D8BD]"
             >
-              <span>Start Using Receiptzy</span>
+              <span>Start Using more2day</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
